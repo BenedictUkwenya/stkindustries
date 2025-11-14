@@ -1,66 +1,141 @@
 import Image from 'next/image';
-// Remove 'import Head from 'next/head';'
+import { Metadata } from 'next';
 
-// Add metadata export for the App Router
-export const metadata = {
-  title: 'STK Industries - Your Global Partner | Coming Soon',
-  description: 'STK Industries: Your Global Partner in Importing, Exporting, Buying, and Selling Quality Goods. Building Tomorrow\'s Commerce, Today.',
+// Metadata for SEO (App Router method)
+export const metadata: Metadata = {
+  title: 'STK Industries - Your Global Partner in Trade | Coming Soon',
+  description: 'STK Industries: Your premier destination for seamless global importing, exporting, buying, and selling of quality goods. Building connections, delivering value.',
+  keywords: ['STK Industries', 'import', 'export', 'global trade', 'e-commerce', 'coming soon', 'trading', 'wholesale', 'international business'],
+  openGraph: {
+    title: 'STK Industries - Your Global Partner in Trade | Coming Soon',
+    description: 'STK Industries: Your premier destination for seamless global importing, exporting, buying, and selling of quality goods. Building connections, delivering value.',
+    url: 'https://stkindustries.com', // Replace with your actual domain
+    siteName: 'STK Industries',
+    images: [
+      {
+        url: 'https://stkindustries.com/og-image.png', // We'll create this below
+        width: 1200,
+        height: 630,
+        alt: 'STK Industries Global Trade',
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'STK Industries - Your Global Partner in Trade | Coming Soon',
+    description: 'STK Industries: Your premier destination for seamless global importing, exporting, buying, and selling of quality goods. Building connections, delivering value.',
+    creator: '@STK_Industries', // If you have a Twitter handle
+    images: ['https://stkindustries.com/og-image.png'],
+  },
 };
-
 
 export default function Home() {
   return (
-    // No <></> needed now that Head is removed
-    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-blue-950 to-indigo-950 text-white flex flex-col items-center justify-center p-6 sm:p-8 md:p-12 font-poppins relative overflow-hidden">
+    <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col font-sans antialiased">
+      {/* Navbar Placeholder */}
+      <nav className="w-full bg-white shadow-sm py-4 px-6 md:px-12 lg:px-24 flex justify-between items-center z-20">
+        <div className="flex items-center">
+          <Image src="/stk-logo-simple.png" alt="STK Industries Logo" width={40} height={40} className="mr-3" />
+          <span className="text-2xl font-extrabold text-blue-800 tracking-wide">STK Industries</span>
+        </div>
+        {/* Navigation links could go here, e.g., <a href="#" className="ml-8 text-gray-600 hover:text-blue-600">About</a> */}
+      </nav>
 
-      {/* Background Gradients/Shapes for visual interest */}
-      <div className="absolute top-0 left-0 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-      <div className="absolute top-0 right-0 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
-      <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+      {/* Hero Section */}
+      <section className="relative flex-grow flex items-center justify-center py-16 md:py-24 lg:py-32 bg-gradient-to-br from-blue-700 to-indigo-800 text-white overflow-hidden">
+        {/* Abstract Background Shapes */}
+        <div className="absolute inset-0 z-0 opacity-20">
+          <svg className="w-full h-full" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="200" cy="150" r="120" fill="url(#paint0_linear_299_2)" className="animate-pulse-slow" />
+            <circle cx="1200" cy="400" r="180" fill="url(#paint1_linear_299_2)" className="animate-pulse-slow animation-delay-1000" />
+            <circle cx="700" cy="50" r="90" fill="url(#paint2_linear_299_2)" className="animate-pulse-slow animation-delay-2000" />
+            <circle cx="400" cy="500" r="100" fill="url(#paint3_linear_299_2)" className="animate-pulse-slow animation-delay-3000" />
+            <defs>
+              <linearGradient id="paint0_linear_299_2" x1="200" y1="30" x2="200" y2="270" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#6EE7B7"/>
+                <stop offset="1" stopColor="#3B82F6"/>
+              </linearGradient>
+              <linearGradient id="paint1_linear_299_2" x1="1200" y1="220" x2="1200" y2="580" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#9333EA"/>
+                <stop offset="1" stopColor="#EC4899"/>
+              </linearGradient>
+              <linearGradient id="paint2_linear_299_2" x1="700" y1="-40" x2="700" y2="140" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#FDE047"/>
+                <stop offset="1" stopColor="#FACC15"/>
+              </linearGradient>
+               <linearGradient id="paint3_linear_299_2" x1="400" y1="400" x2="400" y2="600" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#A78BFA"/>
+                <stop offset="1" stopColor="#818CF8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
 
-      {/* Main Content Container - ensuring it stays on top */}
-      <div className="relative z-10 flex flex-col items-center justify-center w-full max-w-5xl">
-
-        <header className="text-center mb-16 px-4">
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-green-300 drop-shadow-lg leading-tight mb-4 animate-fadeInDown">
-            STK Industries
+        <div className="relative z-10 text-center max-w-5xl mx-auto px-6 animate-fadeInUp">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 leading-tight text-white drop-shadow-md">
+            STK Industries: Your Global Partner in Trade
           </h1>
-          <p className="text-lg sm:text-xl md:text-2xl font-light text-blue-100 leading-relaxed max-w-3xl mx-auto opacity-0 animate-fadeInUp animation-delay-500">
-            Your Global Partner in Importing, Exporting, Buying, and Selling Quality Goods.
+          <p className="text-lg md:text-xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed">
+            Connecting markets, simplifying logistics, and empowering businesses worldwide through seamless importing, exporting, buying, and selling of quality goods.
           </p>
-        </header>
-
-        <main className="text-center max-w-4xl mx-auto px-4">
-          <div className="bg-white bg-opacity-10 p-8 sm:p-12 rounded-2xl shadow-3xl backdrop-filter backdrop-blur-lg border border-gray-700 transform hover:scale-105 transition-all duration-300 ease-in-out opacity-0 animate-fadeInUp animation-delay-1000">
-            <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-cyan-500 mb-6 leading-tight">
-              Building Tomorrow's Commerce, Today.
-            </h2>
-            <p className="text-base sm:text-lg text-gray-200 mb-8 leading-relaxed">
-              We are meticulously crafting an exceptional online experience to serve your
-              business needs efficiently and effectively. Our forthcoming platform promises to be your premier
-              hub for secure and seamless global trade.
-            </p>
-            <p className="text-lg sm:text-xl font-semibold text-yellow-300 mb-6">
-              Connect with us soon for our grand launch and revolutionize your trade experience!
-            </p>
+          <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <a href="#" className="px-8 py-3 bg-white text-blue-700 font-bold rounded-full shadow-lg hover:bg-gray-100 transition duration-300 transform hover:scale-105">
+              Explore Services
+            </a>
+            <a href="#" className="px-8 py-3 border-2 border-white text-white font-bold rounded-full shadow-lg hover:bg-white hover:text-blue-700 transition duration-300 transform hover:scale-105">
+              Contact Us
+            </a>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-16 opacity-0 animate-fadeInUp animation-delay-1500">
+      {/* Image / USP Section (Placeholder) */}
+      <section className="bg-white py-16 md:py-24 text-center px-6">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div className="animate-fadeInLeft">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6 leading-snug">
+              Building Bridges for Global Commerce
+            </h2>
+            <p className="text-lg text-gray-600 mb-6">
+              At STK Industries, we leverage extensive networks and deep market insights to facilitate efficient and reliable trade. From sourcing to delivery, we handle the complexities so you can focus on growth.
+            </p>
+            <ul className="text-left text-gray-700 space-y-3 text-base md:text-lg pl-5 list-disc list-inside">
+              <li>Efficient Sourcing & Procurement</li>
+              <li>Streamlined Export & Import Logistics</li>
+              <li>Quality Assurance & Inspection</li>
+              <li>Global Market Access</li>
+            </ul>
+          </div>
+          <div className="flex justify-center items-center animate-fadeInRight">
             <Image
-              src="/logo.png"
-              alt="STK Industries - Your Global Partner Logo"
-              width={700}
-              height={394}
-              className="rounded-xl shadow-2xl border border-gray-700 transform hover:rotate-1 transition-transform duration-300 ease-in-out"
+              src="/logo.png" // New image for this section
+              alt="Global Trade Network by STK Industries"
+              width={600}
+              height={400}
+              className="rounded-xl shadow-2xl border border-gray-100"
               priority
             />
           </div>
-        </main>
+        </div>
+      </section>
 
-        <footer className="mt-20 text-center text-gray-400 text-sm px-4">
-          <p>&copy; {new Date().getFullYear()} STK Industries. All rights reserved.</p>
-        </footer>
-      </div>
+      {/* Call to Action / Footer */}
+      <footer className="bg-gray-800 text-white py-12 px-6 text-center">
+        <div className="max-w-4xl mx-auto">
+          <h3 className="text-3xl font-bold mb-4">Ready to Expand Your Reach?</h3>
+          <p className="text-lg text-gray-300 mb-8">
+            Our full platform is launching soon to offer you unparalleled trading capabilities. Get in touch to discuss your immediate needs.
+          </p>
+          <a href="#" className="px-10 py-4 bg-teal-500 text-white font-bold rounded-full text-lg shadow-xl hover:bg-teal-600 transition duration-300 transform hover:scale-105">
+            Get Started Today
+          </a>
+          <p className="mt-12 text-gray-500 text-sm">
+            &copy; {new Date().getFullYear()} STK Industries. All rights reserved.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
